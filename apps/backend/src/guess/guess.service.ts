@@ -39,14 +39,11 @@ export class GuessService implements OnModuleInit {
     if (exists.ids.length === 0) {
       return { status: 'unknown_word', word, rank: -1 };
     }
-    
 
     const prevCleaned = dto.previousGuesses.map((g) => g.toLowerCase().trim());
     if (prevCleaned.includes(word)) {
       return { status: 'duplicate', word, rank: -1 };
     }
-
-    await this.embedWord(word);
 
     const secretEmbedding = await this.embedWord(secretWord);
     const results = await this.collection.query({
