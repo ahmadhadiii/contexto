@@ -6,6 +6,8 @@ export default defineConfig({
   server: {
     proxy: {
       '/guess': 'http://localhost:3000',
+      '/word': 'http://localhost:3000',
+      '/hint': 'http://localhost:3000',
     },
   },
 });

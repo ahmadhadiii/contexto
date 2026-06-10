@@ -1,4 +1,4 @@
-import { IsArray, IsString } from 'class-validator';
+import { IsArray, IsOptional, IsString } from 'class-validator';
 
 export class GuessDto {
   @IsString()
@@ -10,4 +10,8 @@ export class GuessDto {
   @IsArray()
   @IsString({ each: true })
   previousGuesses: string[];
+
+  @IsOptional()
+  @IsString()
+  category?: string;
 }
